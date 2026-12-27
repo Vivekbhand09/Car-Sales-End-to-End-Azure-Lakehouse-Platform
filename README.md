@@ -55,6 +55,8 @@ flowchart LR
     UC -.governs.-> G
 ```
 
+![Project Screenshot](utils/overview.png)
+
 ### 🧩 Component responsibilities
 
 | Component | Role |
@@ -66,6 +68,8 @@ flowchart LR
 | **Unity Catalog** | Metastore, catalog and external locations |
 | **Access Connector** | Managed identity for storage access |
 | **Delta Lake** | ACID table storage for Gold |
+
+![Project Screenshot](utils/resources.png)
 
 ### 🧱 Design principles
 
@@ -128,6 +132,8 @@ END;
 GO
 ```
 
+![Project Screenshot](utils/db.png)
+
 <details>
 <summary>🔬 <b>Deep dive: transactions and the watermark row</b></summary>
 
@@ -154,7 +160,7 @@ flowchart LR
     GH["🌐 ds_git"] --> CP["📋 copy git data"] --> SQL[("🗃️ ds_sqlDb")]
 ```
 
-![source_prep pipeline](Utils/source_prep.png)
+![source_prep pipeline](utils/source_prep.png)
 
 <details>
 <summary>🔬 <b>Deep dive: ADF building blocks</b></summary>
@@ -181,7 +187,7 @@ flowchart LR
     D --> E["🧱 Cars_Data_Model job"]
 ```
 
-![Incremental_Load pipeline](Utils/incremental_load.png)
+![Incremental_Load pipeline](utils/incremental_load.png)
 
 | Step | Activity | What it does |
 |---|---|---|
@@ -262,7 +268,7 @@ flowchart LR
 
 ## 🥈 Phase 6: Silver Transformation
 
-![Cluster](Utils/cluster.png)
+![Cluster](utils/cluster.png)
 
 ```python
 df = spark.read.format('parquet') \
@@ -394,7 +400,7 @@ flowchart LR
     D --> F
 ```
 
-![Cars_Data_Model job](Utils/job.png)
+![Cars_Data_Model job](utils/job.png)
 
 ```mermaid
 sequenceDiagram
