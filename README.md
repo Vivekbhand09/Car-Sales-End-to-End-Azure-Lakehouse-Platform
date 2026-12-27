@@ -332,41 +332,7 @@ delta_tbl.alias('trg') \
 
 `Gold_Fact_Sales` joins Silver to the four dimensions and upserts `fact_sales` on the four surrogate keys.
 
-```mermaid
-erDiagram
-    DIM_BRANCH ||--o{ FACT_SALES : has
-    DIM_DEALER ||--o{ FACT_SALES : has
-    DIM_MODEL  ||--o{ FACT_SALES : has
-    DIM_DATE   ||--o{ FACT_SALES : has
-    FACT_SALES {
-        bigint dim_branch_key FK
-        bigint dim_dealer_key FK
-        bigint dim_model_key FK
-        bigint dim_date_key FK
-        bigint Revenue
-        bigint Units_Sold
-        double RevPerUnit
-    }
-    DIM_BRANCH {
-        bigint dim_branch_key PK
-        string Branch_ID
-        string BranchName
-    }
-    DIM_DEALER {
-        bigint dim_dealer_key PK
-        string Dealer_ID
-        string DealerName
-    }
-    DIM_MODEL {
-        bigint dim_model_key PK
-        string Model_ID
-        string Model_Category
-    }
-    DIM_DATE {
-        bigint dim_date_key PK
-        string Date_ID
-    }
-```
+![Project Screenshot](utils/star.png)
 
 <details>
 <summary>🔬 <b>Deep dive: dimensional modelling</b></summary>
@@ -387,18 +353,6 @@ erDiagram
 ---
 
 ## 🤖 End-to-End Orchestration
-
-```mermaid
-flowchart LR
-    S["🥈 Silver_Notebook"] --> A["📅 Gold_Dim_Date"]
-    S --> B["🤝 Gold_Dim_Dealer"]
-    S --> C["🚙 Gold_Dim_Model"]
-    S --> D["🏢 Gold_Dim_Branch"]
-    A --> F["⭐ Gold_Fact_Sales"]
-    B --> F
-    C --> F
-    D --> F
-```
 
 ![Cars_Data_Model job](utils/job.png)
 
